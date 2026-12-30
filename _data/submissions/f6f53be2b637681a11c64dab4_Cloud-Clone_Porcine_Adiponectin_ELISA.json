@@ -53,7 +53,7 @@
                 "metrics": [
                     {
                         "type": "Recovery on addition (spiking)",
-                        "value": "108.67",
+                        "value": "95.03",
                         "unit": "%",
                         "comment": "on average"
                     },
@@ -68,7 +68,7 @@
                 "outcome": "Unsuccessful"
             }
         ],
-        "method": "The assay was used according to manufacturer instructions. There was no signal in either regular serum or ethanol-extracted serum samples at any of the tested dilutions. The spike recovery was good (~108.67%), suggesting that matrix interference is unlikely to be the main problem. It appears likely that the assay lacks cross-reactivity with equine adiponectin."
+        "method": "The assay was used according to manufacturer instructions. There was no signal in either regular serum or ethanol-extracted serum samples at any of the tested dilutions. Average spike recovery was good (~95%), suggesting that matrix interference is unlikely to be the main problem. It appears likely that the assay lacks cross-reactivity with equine adiponectin."
     },
     "additional": {
         "aboutAssay": "Note: The results were very similar to \"Novus Biological Porcine adiponectin ELISA\" (Cat# NBP3-42263).",
