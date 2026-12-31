@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-# modified from https://docs.figshare.com/#doc-section-upload-example
+# modified from https://docs.figshare.com/v3/#doc-section-v3-upload-example
 
 import hashlib
 import json
@@ -14,7 +14,7 @@ FIGSHARE_TOKEN = os.environ.get("FIGSHARE_TOKEN")
 CHANGED_FILES = os.environ.get("CHANGED_FILES", "")
 PR_TITLE = os.environ.get("PR_TITLE", "GitHub Automation Upload")
 HEADERS = {"Authorization": f"token {FIGSHARE_TOKEN}"}
-BASE_URL = 'https://api.figshare.com/v2/{endpoint}'
+BASE_URL = "https://api.figshare.com/v3/{endpoint}"
 CHUNK_SIZE = 1048576
 
 def raw_issue_request(method, url, data=None, binary=False):
@@ -28,20 +28,20 @@ def raw_issue_request(method, url, data=None, binary=False):
         except ValueError:
             data = response.content
     except HTTPError as error:
-        raise ValueError(f"{error} - {response.text}") from error
+        raise ValueError(f"{method} {url} -> {error} - {response.text}") from error
     return data
 
 def issue_request(method, endpoint, *args, **kwargs):
     return raw_issue_request(method, BASE_URL.format(endpoint=endpoint), *args, **kwargs)
 
-def create_article(metadata):
-    result = issue_request('POST', 'account/articles', data=metadata)
-    result = raw_issue_request('GET', result['location'])
-    article_id = result['id']
-    # figshare automatically adds contributors as first author, remove first author
-    author_id = result['authors'][0]['id']
-    issue_request('delete',f"account/articles/{article_id}/authors/{author_id}")
-    return article_id
+def create_item(fields, authors):
+    data = {"item_type_id": 3, "fields": fields} # 3 = dataset
+    result = issue_request("POST", "account/items", data=data)
+    item_id = raw_issue_request("GET", result["location"])["id"]
+    # creator automatically added as author, replace with actual authors
+    issue_request("PUT", f"account/items/{item_id}/authors", data={"authors": authors})
+    result = raw_issue_request("GET", result["location"])
+    return item_id, result
 
 def get_file_check_data(file_name):
     with open(file_name, 'rb') as fin:
@@ -54,80 +54,98 @@ def get_file_check_data(file_name):
             data = fin.read(CHUNK_SIZE)
         return md5.hexdigest(), size
 
-def initiate_new_upload(article_id, file_name):
-    endpoint = f"account/articles/{article_id}/files"
+def initiate_new_upload(item_id, file_name):
     md5, size = get_file_check_data(file_name)
-    data = {'name': os.path.basename(file_name),
-            'md5': md5,
-            'size': size}
-    result = issue_request('POST', endpoint, data=data)
-    result = raw_issue_request('GET', result['location'])
-    return result
+    data = {"name": os.path.basename(file_name), "md5": md5, "size": size}
+    result = issue_request("POST", f"account/items/{item_id}/files", data=data)
+    return raw_issue_request("GET", result["location"])
 
-def complete_upload(article_id, file_id):
-    issue_request('POST', f"account/articles/{article_id}/files/{file_id}")
+def complete_upload(item_id, file_id):
+    issue_request('POST', f"account/items/{item_id}/files/{file_id}")
 
 def upload_parts(file_info, file_name):
-    url = '{upload_url}'.format(**file_info)
-    result = raw_issue_request('GET', url)
-    with open(file_name, 'rb') as fin:
-        for part in result['parts']:
+    result = raw_issue_request("GET", file_info["upload_url"])
+    with open(file_name, "rb") as fin:
+        for part in result["parts"]:
             upload_part(file_info, fin, part)
 
 def upload_part(file_info, stream, part):
-    udata = file_info.copy()
-    udata.update(part)
-    url = '{upload_url}/{partNo}'.format(**udata)
-    stream.seek(part['startOffset'])
-    data = stream.read(part['endOffset'] - part['startOffset'] + 1)
-    raw_issue_request('PUT', url, data=data, binary=True)
+    url = f"{file_info['upload_url']}/{part['partNo']}"
+    stream.seek(part["startOffset"])
+    data = stream.read(part["endOffset"] - part["startOffset"] + 1)
+    raw_issue_request("PUT", url, data=data, binary=True)
 
-def upload_file(article_id, file_name):
-    file_info = initiate_new_upload(article_id, file_name)
+def upload_file(item_id, file_name):
+    file_info = initiate_new_upload(item_id, file_name)
     upload_parts(file_info, file_name)
-    complete_upload(article_id, file_info['id'])
+    complete_upload(item_id, file_info["id"])
 
-def publish_article(article_id):
-    resp = requests.post(BASE_URL.format(endpoint=f"account/articles/{article_id}/publish"), headers=HEADERS)
-    if resp.status_code in [200, 201, 202]:
+def publish_item(item_id):
+    issue_request("POST", f"account/items/{item_id}/publish")
+    for _ in range(3):
         time.sleep(3)
-        resp = issue_request('GET', f"account/articles/{article_id}")
-    else:
-        resp.raise_for_status()
-    return resp.get("doi")
+        item = issue_request("GET", f"account/items/{item_id}")
+        doi = item.get("doi")
+        if doi:
+            return doi
+    print("    No DOI found. Item after publishing:\n\n" + json.dumps(item, indent=2))
+    sys.exit(1)
 
 def main():
-    changed_files = [f.strip() for f in CHANGED_FILES.split(' ') if f.strip()]
+    print("Fetching data…")
+    changed_files = [f.strip() for f in CHANGED_FILES.split(" ") if f.strip()]
     existing_files = [f for f in changed_files if os.path.exists(f)]
-    target_json = [f for f in existing_files if f.endswith('.json')][0]
+    json_files = [f for f in existing_files if f.endswith(".json")]
+    if not json_files:
+        sys.exit(f"No added .json submission found in CHANGED_FILES: {CHANGED_FILES!r}")
+    target_json = json_files[0]
     supporting_files = [f for f in existing_files if f != target_json]
-    print("Creating article…")
-    with open(target_json, 'r', encoding='utf-8') as file:
+    with open(target_json, "r", encoding="utf-8") as file:
         article_data = json.load(file)
-    article_id = create_article(metadata = {
+    authors = [{"first_name": f"{a['firstName']}", "last_name": f"{a['lastName']}", "orcid_id": a["orcid"]}
+               for a in article_data["submissionDetails"]["authors"]]
+    fields = {
         "title": f"Equine Assay Registry: {PR_TITLE}",
-        "authors": [{'name': f"{a['firstName']} {a['lastName']}",
-                     'orcid_id': a['orcid']} for a in article_data['submissionDetails']['authors']],
         "description": "Data upload via GitHub Actions for original Equine Assay Registry contribution.",
-        "categories": [24097],
-        "keywords": ["assay validation","equine"],
-        "license": 1 #CC BY 4.0
-    })
+        "keywords": ["assay validation", "equine"],
+        "licence": {
+          "id": 1,
+          "value": 1,
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "categories": [
+          {
+            "id": 24097,
+            "title": "Veterinary medicine (excl. urology)",
+            "parent_id": 24076,
+            "path": "/23812/24076/24097",
+            "source_id": "300907",
+            "taxonomy_id": 100
+          }
+        ]
+    }
+
+    print("Creating item…")
+    try:
+        item_id, item = create_item(fields, authors)
+    except ValueError:
+        print("Item creation or author attribution failed!")
+        raise
+
     for sf in [target_json] + supporting_files:
         print(f"Uploading file: {sf}")
-        upload_file(article_id, sf)
-    print("Publishing article…")
-    doi = publish_article(article_id)
-    if not doi:
-        print("Error: Could not retrieve DOI after publishing.")
-        sys.exit(1)
-    print(f"DOI minted successfully: {doi}")
-    with open(target_json, "r") as f:
-        data = json.load(f)
-    data["submissionDetails"]["doi"] = doi
-    with open(target_json, "w") as f:
-        json.dump(data, f, indent=4)
-    print(f"Updated {target_json} with new DOI.")
+        upload_file(item_id, sf)
+
+    print("Publishing item…")
+    doi = publish_item(item_id)
+    print(f"    DOI minted successfully: {doi}")
+
+    article_data["submissionDetails"]["doi"] = doi
+    with open(target_json, "w", encoding="utf-8") as f:
+        json.dump(article_data, f, indent=4)
+    print(f"    Updated {target_json} with new DOI.")
 
 if __name__ == '__main__':
     main()
+
