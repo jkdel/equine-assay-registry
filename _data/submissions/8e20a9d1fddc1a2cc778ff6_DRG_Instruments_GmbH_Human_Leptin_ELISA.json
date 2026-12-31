@@ -1,0 +1,81 @@
+{
+  "date": "Thu, 31 Dec 2026 14:18:37 GMT",
+  "contributor": {
+    "firstName": "Julien",
+    "middleInitials": "",
+    "lastName": "Delarocque",
+    "email": "Ia9yRuvIDALW73Vasq6B82LTVRgxoZILsieear6Hwq3PFUo8XDfY/H05G4fyjUXIvzu4XzkTbTuHTgJfyeO//iMmTJ/w7bPPUhAaZFG0/l2yPD4a9Tlv7QTN7ftYyKlU6owcNbaO+4IQ/1/LZr/q6/0ikF3Pj5e0FiwtBwM3szlRSprWepxjQ7UowguHWamg60cCPBJsZIku85VaOL2X4tUfq+dc5ltgEePP4jTKATePMdBtMDvr5qDDkLoHbVPIxjM3ZddvdqKNi44pezg2wAfhMBXmHm7zAubwX+U9ywVTgVl0RWqL/5e/TVU1S7Me2D71TI9aW9amXqWhXcO1aA==",
+    "affiliation": "Mississippi State University",
+    "orcid": "0000-0002-4598-3499"
+  },
+  "assay": {
+    "target": "Leptin",
+    "targetSpecies": "Human",
+    "type": "ELISA",
+    "manufacturer": "DRG Instruments GmbH",
+    "platform": "",
+    "manufacturerRef": "EIA-2395",
+    "url": "https://drg-diagnostics.de/21-1-Endocrinology.html",
+    "availability": "Currently available",
+    "descriptor": "DRG Instruments GmbH Human Leptin ELISA"
+  },
+  "submissionType": "published",
+  "submissionDetails": {
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-2820-6388",
+        "authenticated-orcid": false,
+        "given": "Luca",
+        "family": "Todini",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Bioscience and Veterinary Medicine, University of Camerino, Camerino, Italy"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Alessandro",
+        "family": "Malfatti",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Bioscience and Veterinary Medicine, University of Camerino, Camerino, Italy"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "title": "A leptin sandwich ELISA kit unusable for domestic animals",
+    "doi": "10.1080/07420528.2021.1941076",
+    "coi": "The authors and the contributor have no conflicts of interests to disclose."
+  },
+  "validation": {
+    "matrices": [
+      {
+        "name": "Blood plasma",
+        "metrics": [],
+        "outcome": "Unsuccessful",
+        "year": "2021"
+      }
+    ],
+    "method": "The assay was used according to manufacturer instructions."
+  },
+  "additional": {
+    "aboutAssay": "The assay was used with EDTA plasma from 4 donkey jennies (among other domestic animals). Absorbance was below analytical sensitivity (1 ng/mL) in all samples despite a good standard curve.",
+    "forReview": ""
+  },
+  "addFiles": [],
+  "id": "8e20a9d1fddc1a2cc778ff6_DRG_Instruments_GmbH_Human_Leptin_ELISA"
+}
