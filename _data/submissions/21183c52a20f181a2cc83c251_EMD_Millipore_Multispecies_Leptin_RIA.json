@@ -1,0 +1,133 @@
+{
+  "date": "Thu, 31 Dec 2026 14:31:56 GMT",
+  "contributor": {
+    "firstName": "Julien",
+    "middleInitials": "",
+    "lastName": "Delarocque",
+    "email": "DU1cx53HERE0nRVwzd5VEOsSuySayV22s0cb4gJJP4CzoJhhbSfRhogFgKO+pAgIcwVp9YaAuYga5kavDKZ0ojS2OHQKEagoRZEy+222KVQ+G8JgpyDPf5n6aQn8C0WWhrZDzbfVQwCxAzSsCp1Tmp9CWpmHGZ82wnvZRMTam9CCm7BL5UtW23sSZ9aeqmCIcenNMU/WZ3TsTXz6TsQx7RZhad2tGH8GGPV/LHmv2z7gNO6TgXAiFnLD1rPwJJyrnwsyLWW0pNg/8z31LV2WJZt+0h6FdESnq4f2u/EuIwFg0q7lnsAYqy2lvr0kfvpCndrwHubtkn3WaJDmzh2wEQ==",
+    "affiliation": "Mississippi State University",
+    "orcid": "0000-0002-4598-3499"
+  },
+  "assay": {
+    "target": "Leptin",
+    "targetSpecies": "Multispecies",
+    "type": "RIA",
+    "manufacturer": "EMD Millipore",
+    "platform": "",
+    "manufacturerRef": "XL-85K",
+    "url": "https://www.merckmillipore.com/deepweb/assets/sigmaaldrich/product/documents/287/447/protocol-for-ifu-xl-85k-xl-85k.pdf",
+    "availability": "Currently unavailable",
+    "descriptor": "EMD Millipore Multispecies Leptin RIA"
+  },
+  "submissionType": "published",
+  "submissionDetails": {
+    "authors": [
+      {
+        "given": "J.A",
+        "family": "Cartmill",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "suffix": "Jr.",
+        "given": "D.L",
+        "family": "Thompson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "L.R",
+        "family": "Gentry",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "H.E",
+        "family": "Pruett",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "C.A",
+        "family": "Johnson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "title": "Effects of dexamethasone, glucose infusion, adrenocorticotropin, and propylthiouracil on plasma leptin concentrations in horses",
+    "doi": "10.1016/S0739-7240(02)00183-2",
+    "coi": "The authors and the contributor have no conflicts of interests to disclose."
+  },
+  "validation": {
+    "matrices": [
+      {
+        "name": "Blood plasma",
+        "metrics": [
+          {
+            "type": "Intra-assay CV",
+            "value": "4",
+            "unit": "%",
+            "comment": ""
+          },
+          {
+            "type": "Inter-assay CV",
+            "value": "8",
+            "unit": "%",
+            "comment": ""
+          },
+          {
+            "type": "Dilutional linearity (R²)",
+            "value": "0.995",
+            "unit": "R²",
+            "comment": ""
+          },
+          {
+            "type": "Recovery on addition (spiking)",
+            "value": "111",
+            "unit": "%",
+            "comment": "on average"
+          }
+        ],
+        "outcome": "Successful",
+        "year": "2003"
+      }
+    ],
+    "method": "The assay was used according to manufacturer instructions."
+  },
+  "additional": {
+    "aboutAssay": "Originally reported as \"Multi-species leptin kit, Linco Research Inc., St. Charles, MO, USA\", now distributed by Millipore, although current availability is unclear. See also: https://doi.org/10.1095/biolreprod63.1.335 (note that assay identity could not be established with absolute certainty). A related assay is https://www.sigmaaldrich.com/US/en/product/mm/xl85ku.",
+    "forReview": ""
+  },
+  "addFiles": [],
+  "id": "21183c52a20f181a2cc83c251_EMD_Millipore_Multispecies_Leptin_RIA"
+}
