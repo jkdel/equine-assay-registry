@@ -1,0 +1,108 @@
+{
+  "date": "Thu, 31 Dec 2026 14:10:47 GMT",
+  "contributor": {
+    "firstName": "Julien",
+    "middleInitials": "",
+    "lastName": "Delarocque",
+    "email": "nluZ1z6wyn86rx6A9zlWIjsUTpAucJq5/mX+/98IO6ok3bJ3BUBv8VTxzLmXWgN96nk4Sp/SukDF3nYMP6VB+1RkQQ3LR+dv4FmBymj7CElraN1Lz+h2HienALXzp7iobochp/DgWugc9/tgUjyPSRC9wbnjcrvtbLHb6Gtx2JqiYkuzJcLKWSVPz9kCImXjd1fahPX+Amjl8X5dCXGBsOzeP5eCb7mD/AvqnCVCrqHKTNl1UW8vZjdvS5zhCXt84QuhqkVtrIOcKuK/uaErkuIIOyPFobiEeJgqwcT8VcsTxHUwGegHB/EuWbw0FI1YPujDf7i+i4VU0VpdkZC2SQ==",
+    "affiliation": "Mississippi State University",
+    "orcid": "0000-0002-4598-3499"
+  },
+  "assay": {
+    "target": "Leptin",
+    "targetSpecies": "Human",
+    "type": "ELISA",
+    "manufacturer": "DRG Instruments GmbH",
+    "platform": "",
+    "manufacturerRef": "EIA-2395",
+    "url": "https://drg-diagnostics.de/21-1-Endocrinology.html",
+    "availability": "Currently available",
+    "descriptor": "DRG Instruments GmbH Human Leptin ELISA"
+  },
+  "submissionType": "published",
+  "submissionDetails": {
+    "authors": [
+      {
+        "given": "Giuseppe",
+        "family": "Piccione†",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Cristiano",
+        "family": "Bertolucci†",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Augusto",
+        "family": "Foà",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Giovanni",
+        "family": "Caola",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "title": "Influence of Fasting and Exercise on the Daily Rhythm of Serum Leptin in the Horse",
+    "doi": "10.1081/CBI-120038609",
+    "coi": "The authors and the contributor have no conflicts of interests to disclose."
+  },
+  "validation": {
+    "matrices": [
+      {
+        "name": "Blood serum",
+        "metrics": [
+          {
+            "type": "Intra-assay CV",
+            "value": "3.8",
+            "unit": "%",
+            "comment": ""
+          },
+          {
+            "type": "Inter-assay CV",
+            "value": "5.1",
+            "unit": "%",
+            "comment": ""
+          }
+        ],
+        "year": "2004",
+        "outcome": "Successful"
+      }
+    ],
+    "method": "The assay was used according to manufacturer instructions."
+  },
+  "additional": {
+    "aboutAssay": "The authors report dilutional parallelism in equine serum but did not specify metrics or provide data/figures.",
+    "forReview": ""
+  },
+  "addFiles": [],
+  "id": "23b0ace194a6c1a2cc7063ef_DRG_Instruments_GmbH_Human_Leptin_ELISA"
+}
